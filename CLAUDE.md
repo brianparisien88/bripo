@@ -170,7 +170,7 @@ Still no sync job, backend, webhook, or Edge Function *in the app* — this is a
 recurring **Claude Code Routine** (a scheduled trigger, external to
 `app/index.html` and to GitHub Pages/Supabase) that polls `decision_log` and:
 one-way mirrors each unconfirmed row to a 1:00–1:30pm `America/Panama` event
-on the owner's primary Google Calendar (`brianparisien@gmail.com`), storing
+on the owner's primary Google Calendar, storing
 the event's id/htmlLink back on the row (`calendar_event_id` /
 `calendar_event_link`) so a later edit updates the same event instead of
 duplicating it; deletes the event and clears both columns once the row is
@@ -238,10 +238,9 @@ the older-list's empty state is just a plain message.
 
 ## Open questions from the charter (Fog §6) — RESOLVED
 
-- **Access:** `app_users` has brianparisien@gmail.com + chipochitanda@gmail.com
-  as `owner` (co-owners of BC&P LLC) and jmcklin06@gmail.com (Jorge, the
-  contractor) as `viewer` — owner's explicit call, made knowing a viewer can
-  read every table including `decision_log`. Keep genuinely owner-private matters
+- **Access:** `app_users` has both co-owners of BC&P LLC as `owner` and
+  the contractor (Jorge) as `viewer` — owner's explicit call, made knowing a
+  viewer can read every table including `decision_log`. Keep genuinely owner-private matters
   (disputes, legal advice) out of the dashboard from here on.
 - **Alerts:** shipped as the deterministic Overview "Attention" panel (passive,
   shown on open). No push/scheduled notifications.
