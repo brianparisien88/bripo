@@ -256,6 +256,6 @@ the older-list's empty state is just a plain message.
 - **WhatsApp in the decision log:** manual entry (`source='whatsapp'`). The
   Jul–Aug negotiation export was imported 2026-08-31 as 26 `confirmed=false`
   rows (owner confirms/prunes in the UI). Export sits at `docs/WhatsApp Chat
-  with Jorge McKlin - Builder …/` (gitignored, has PII).
+  with the contractor - Builder …/` (gitignored, has PII).
 - **Director de Obra:** the `milestones.director_de_obra_approved` boolean +
   `milestones.notes` free-text is enough. No dedicated sub-record.
