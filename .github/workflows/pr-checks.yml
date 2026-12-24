@@ -27,7 +27,7 @@ jobs:
           pip install -q -r tools/requirements.txt
           python tools/schema_snapshot.py
           if ! git diff --quiet -- docs/schema-snapshot.json; then
-            echo "::error::docs/schema-snapshot.json is stale. Run 'python tools/schema_snapshot.py' and commit it, then update CLAUDE.md."
+            echo "::error::docs/schema-snapshot.json is stale. Run 'python tools/schema_snapshot.py' and commit it, then update AGENTS.md."
             git --no-pager diff -- docs/schema-snapshot.json
             exit 1
           fi
