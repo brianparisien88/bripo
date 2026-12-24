@@ -53,7 +53,7 @@ external source(s)  ──►  sync job (Python, GitHub Actions cron)  ──►
   ```
 - **Sync-owned vs user-owned columns.** The sync's upsert payload **omits** the
   user columns entirely, so an upsert can never stomp what the user typed. Write
-  this down in `CLAUDE.md` as a hard rule.
+  this down in `AGENTS.md` as a hard rule.
 - Single-row tables (a "current summary"): PK `id text default 'current'`.
 - Stable primary keys. Derive them from stable natural data
   (`{order_a}_{order_b}_{n}`), not an enumerate index that shifts when the
@@ -137,4 +137,4 @@ external source(s)  ──►  sync job (Python, GitHub Actions cron)  ──►
   runtime, why one workflow per source, currency conventions).
 - Incidents and their root causes (so the same bug isn't reintroduced).
 - Anything deferred with a date.
-- Not: code structure, past fixes already in git, things `CLAUDE.md` covers.
+- Not: code structure, past fixes already in git, things `AGENTS.md` covers.
