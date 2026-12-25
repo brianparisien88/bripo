@@ -61,8 +61,8 @@ external source(s)  ──►  sync job (Python, GitHub Actions cron)  ──►
   a derived table with no user data, fatal if users have attached notes.
 - Migrations live in `supabase/migrations/`, applied by hand (or MCP). Keep them
   small and named for what they do.
-- Regenerate `docs/schema-snapshot.json` (`python sync/schema_snapshot.py`)
-  after every migration and commit it — CI fails the PR otherwise.
+- After every migration, update `docs/schema-snapshot.json` in the same PR (steps
+  in `AGENTS.md`, "Hard rules") — CI fails the PR otherwise.
 
 ## 3. Sync job — the rules that came from real incidents
 
@@ -104,7 +104,7 @@ external source(s)  ──►  sync job (Python, GitHub Actions cron)  ──►
 
 - **Branch → PR → merge. No pushing to `main`.** (We learned this the hard way.)
 - `pr-checks.yml` — deterministic gates, **free, no API key**: code compiles,
-  schema snapshot current, diff scanned for unguarded destructive ops. This is
+  schema snapshot updated with every migration, diff scanned for unguarded destructive ops. This is
   the part that earns its keep on a solo repo — keep it.
 - **Independent review:** for a solo dev who's in the loop, just ask Claude Code
   (or `/code-review`) to review the branch before merging — uses your existing

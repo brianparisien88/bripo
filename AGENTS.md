@@ -103,6 +103,9 @@ Migrations in `supabase/migrations/`:
   no new bucket policy was needed. Not yet applied to the live project — apply
   it (`mcp__Supabase__apply_migration` or the Supabase dashboard) and then
   regenerate `docs/schema-snapshot.json` per "Hard rules" below.
+- `20261012233841_revoke_anon_execute_schema_catalog.sql` — takes the public
+  key's access to `schema_catalog()` away again (the init migration granted it).
+  Applied to the live project on 2026-10-12; the file was added afterwards.
 
 **Invoices are not payments.** Money totals (Overview, Budget, milestone Paid)
 are `payments`-driven only. An invoice is the paper trail; it moves nothing until
