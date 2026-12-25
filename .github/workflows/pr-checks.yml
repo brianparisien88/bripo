@@ -14,22 +14,35 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v6
-        with:
-          python-version: '3.11'
 
-      - name: Schema snapshot is current
+      # Needs no key or setting, so it can't be skipped. It compares files in the
+      # pull request only: a change made directly in the database isn't seen here.
+      - name: Table list is updated with every database change
         env:
-          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
-          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
-          if [ -z "$SUPABASE_URL" ]; then echo "SUPABASE_URL var not set — skipping"; exit 0; fi
-          pip install -q -r tools/requirements.txt
-          python tools/schema_snapshot.py
-          if ! git diff --quiet -- docs/schema-snapshot.json; then
-            echo "::error::docs/schema-snapshot.json is stale. Run 'python tools/schema_snapshot.py' and commit it, then update AGENTS.md."
-            git --no-pager diff -- docs/schema-snapshot.json
-            exit 1
+          list=docs/schema-snapshot.json
+          marker='-- table list: no change'
+          migrations="$(git -c core.quotePath=false diff --no-renames --name-only "$BASE...$HEAD" -- supabase/migrations)"
+          updated="$(git diff --no-renames --name-only --diff-filter=AM "$BASE...$HEAD" -- "$list")"
+          if [ -z "$migrations" ]; then
+            echo "no database changes in this pull request"
+          elif [ -n "$updated" ]; then
+            echo "database change comes with an updated $list"
+          else
+            missing=0
+            while IFS= read -r file; do
+              # a deleted file has no content, so it counts as unmarked
+              sql="$(git show "$HEAD:$file" 2>/dev/null || true)"
+              if grep -qxF -- "$marker" <<< "$sql"; then
+                echo "$file says it changes no table or column"
+              else
+                echo "::error::$file changes the database, but $list wasn't updated. Update it (see AGENTS.md, Hard rules). If no table or column changed, add this line to the migration: $marker"
+                missing=1
+              fi
+            done <<< "$migrations"
+            exit "$missing"
           fi
 
       - name: Flag unguarded destructive operations

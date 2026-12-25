@@ -241,10 +241,16 @@ the older-list's empty state is just a plain message.
   file was created).
 - The publishable key is intentionally in `app/index.html`. There is no secret
   key in v1; if one is ever added it never touches `app/` or a committed file.
-- After any migration: `set -a && . ./.env && set +a && python tools/schema_snapshot.py`
-  (uses `SUPABASE_URL` + `SUPABASE_PUBLISHABLE_KEY` — the `schema_catalog()` RPC
-  is granted to anon on purpose) and commit `docs/schema-snapshot.json`; update
-  this file. Only column shape is captured, not seed rows.
+- After any migration: run `select public.schema_catalog()` (MCP `execute_sql`),
+  save the result to a file outside the repo, run
+  `python tools/schema_snapshot.py <that file>`, commit
+  `docs/schema-snapshot.json` and update this file. `pr-checks.yml` fails a pull
+  request that changes `supabase/migrations/` without updating the snapshot. If
+  the migration changes no table or column (permissions only, for example), put
+  the line `-- table list: no change` in it instead. The check only sees files,
+  so never change the database without a migration in the repo. The public key
+  can't run `schema_catalog()` any more. Only column shape is captured, not seed
+  rows.
 
 ## First-run setup (do once) — NOT yet done as of v1 handoff
 
