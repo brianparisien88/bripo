@@ -673,14 +673,6 @@
       "type": "text"
     }
   ],
-  "proof_only": [
-    {
-      "column": "id",
-      "default": null,
-      "nullable": true,
-      "type": "integer"
-    }
-  ],
   "vendors": [
     {
       "column": "id",
