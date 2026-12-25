@@ -223,8 +223,20 @@ the older-list's empty state is just a plain message.
 ## Hard rules
 
 - **Branch → PR → merge. No pushing to `main`.** `pr-checks.yml` scans the diff
-  for unguarded destructive ops. Ask Claude Code / `/code-review` for a review
-  before merge.
+  for unguarded destructive ops.
+- **Review note.** Every pull request that changes code or settings carries a
+  short review note, written by a fresh session or a person, never by the session
+  that built it. To get one, run Claude Code / `/code-review` on the branch in a
+  fresh session before merge, and post the note on the pull request. It says:
+  - who reviewed it and which version (commit);
+  - what they found and what happened to each finding;
+  - what they did not read or could not check;
+  - whether anything that worked before could break, from reading the old and new
+    versions side by side (not by re-running passing tests).
+
+  A code change after the review gets a new line in the note. Without the note,
+  don't send the pull request to Brian to merge. Documentation-only changes need
+  no note.
 - Never commit `.env`. `.gitignore` has `.env` + `.env.*` (checked before this
   file was created).
 - The publishable key is intentionally in `app/index.html`. There is no secret
